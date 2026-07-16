@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Dumb and Dumber — Card Game</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Home Screen -->
+    <section id="home" class="screen active">
+      <div class="home-inner">
+        <h1 class="title">Dumb <span class="amp">&amp;</span> Dumber</h1>
+        <p class="subtitle">A President / Daifugō style card game</p>
+        <div class="control">
+          <label for="playerCount">Number of Players</label>
+          <div class="counter">
+            <button id="decPlayers" aria-label="Decrease">−</button>
+            <span id="playerCount">4</span>
+            <button id="incPlayers" aria-label="Increase">+</button>
+          </div>
+          <small>4 – 13 players (you + AI)</small>
+        </div>
+        <button id="startBtn" class="btn-primary">Start Game</button>
+        <div class="rules-hint">
+          <strong>Card ranking:</strong> 3 &lt; 4 &lt; 5 &lt; … &lt; A &lt; 2
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game" class="screen">
+      <header class="topbar">
+        <button id="homeBtn" class="ghost">← Home</button>
+        <div class="round-info">
+          <div><span class="label">Leader:</span> <span id="leaderName">—</span></div>
+          <div><span class="label">Turn:</span> <span id="turnName">—</span></div>
+          <div><span class="label">Round size:</span> <span id="roundSize">—</span></div>
+        </div>
+      </header>
+
+      <div class="table">
+        <div id="players" class="players"></div>
+        <div class="center">
+          <div id="pile" class="pile"></div>
+          <div id="pileLabel" class="pile-label">Waiting for first play…</div>
+        </div>
+      </div>
+
+      <div class="hand-area">
+        <div id="hand" class="hand"></div>
+        <div class="actions">
+          <button id="playBtn" class="btn-primary" disabled>Play</button>
+          <button id="passBtn" class="btn-secondary" disabled>Pass</button>
+        </div>
+      </div>
+
+      <aside id="rankPanel" class="rank-panel">
+        <h3>Standings</h3>
+        <ol id="rankList"></ol>
+      </aside>
+    </section>
+
+    <!-- End Screen -->
+    <section id="end" class="screen">
+      <div class="end-inner">
+        <h1>Game Over</h1>
+        <ol id="finalStandings" class="final"></ol>
+        <button id="playAgainBtn" class="btn-primary">Play Again</button>
+        <button id="backHomeBtn" class="btn-secondary">Home</button>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
